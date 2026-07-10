@@ -1,0 +1,2 @@
+[console_scripts]
+mcp-anything-libreoffice = mcp_anything.libreoffice.server:mcp.run

@@ -1,0 +1,2 @@
+[console_scripts]
+mcp-anything-browser = mcp_anything.browser.server:mcp.run

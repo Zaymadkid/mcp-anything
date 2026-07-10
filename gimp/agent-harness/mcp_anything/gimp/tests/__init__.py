@@ -1,0 +1,1 @@
+"""GIMP MCP server tests."""

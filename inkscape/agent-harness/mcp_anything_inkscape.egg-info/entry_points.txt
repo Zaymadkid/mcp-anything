@@ -1,0 +1,2 @@
+[console_scripts]
+mcp-anything-inkscape = mcp_anything.inkscape.server:mcp.run

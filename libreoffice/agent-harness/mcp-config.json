@@ -1,0 +1,21 @@
+{
+  "_comment": "Add this to your MCP client config to use the LibreOffice MCP server.",
+  "claude_desktop": {
+    "config_path": "~/Library/Application Support/Claude/claude_desktop_config.json",
+    "add_to_mcpServers": {
+      "libreoffice": {
+        "command": "python",
+        "args": ["-m", "mcp_anything.libreoffice"]
+      }
+    }
+  },
+  "opencode": {
+    "config_path": "~/.config/opencode/config.json",
+    "add_to_mcp": {
+      "libreoffice": {
+        "type": "local",
+        "command": ["python", "-m", "mcp_anything.libreoffice"]
+      }
+    }
+  }
+}
