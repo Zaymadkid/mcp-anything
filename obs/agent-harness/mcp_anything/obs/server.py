@@ -24,7 +24,7 @@ from mcp_anything.obs.core import filters as filters_mod
 mcp = FastMCP(
     "OBS",
     version="1.0.0",
-    description="Control OBS Studio via MCP — manage scenes, sources, recording and streaming",
+    instructions="Control OBS Studio via MCP — manage scenes, sources, recording and streaming",
 )
 _state = OBSState()
 

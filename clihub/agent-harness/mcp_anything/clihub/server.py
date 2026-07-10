@@ -23,7 +23,7 @@ from mcp_anything.clihub.core import session as sess_mod
 mcp = FastMCP(
     "CLI-Hub Bridge",
     version="1.0.0",
-    description=(
+    instructions=(
         "Bridge to CLI-Anything (clianything.cc) — browse, install, and run "
         "any of 50+ CLI harnesses (Blender, GIMP, LibreOffice, OBS, Audacity, "
         "Zotero, Ollama, n8n, ComfyUI, and more) directly through MCP tools."
@@ -61,7 +61,7 @@ def cli_info(
     name: Annotated[
         str,
         Field(
-            description="CLI harness name (e.g. 'blender', 'gimp', 'ollama')"
+            instructions="CLI harness name (e.g. 'blender', 'gimp', 'ollama')"
         ),
     ],
 ) -> dict:
@@ -87,7 +87,7 @@ def cli_by_category(
     category: Annotated[
         str,
         Field(
-            description="Category name (e.g. 'image', '3d', 'audio', 'ai', 'video')"
+            instructions="Category name (e.g. 'image', '3d', 'audio', 'ai', 'video')"
         ),
     ],
     refresh: Annotated[bool, Field(description="Force refresh cache")] = False,
@@ -112,7 +112,7 @@ def cli_install(
     name: Annotated[
         str,
         Field(
-            description="CLI harness name to install (e.g. 'blender', 'gimp', 'audacity')"
+            instructions="CLI harness name to install (e.g. 'blender', 'gimp', 'audacity')"
         ),
     ],
 ) -> dict:
@@ -169,13 +169,13 @@ def cli_run(
     cli_name: Annotated[
         str,
         Field(
-            description="CLI harness to use (e.g. 'blender', 'gimp', 'audacity')"
+            instructions="CLI harness to use (e.g. 'blender', 'gimp', 'audacity')"
         ),
     ],
     command: Annotated[
         str,
         Field(
-            description=(
+            instructions=(
                 "Command and subcommand to run "
                 "(e.g. 'scene new --name MyScene', 'project list', 'layer add')"
             )
@@ -213,7 +213,7 @@ def cli_command_help(
     command: Annotated[
         str,
         Field(
-            description="Subcommand to get help for (e.g. 'scene', 'layer add')"
+            instructions="Subcommand to get help for (e.g. 'scene', 'layer add')"
         ),
     ],
 ) -> dict:

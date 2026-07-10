@@ -26,7 +26,7 @@ from mcp_anything.gimp.core import export as export_mod
 mcp = FastMCP(
     "GIMP",
     version="1.0.0",
-    description=(
+    instructions=(
         "Control GIMP via MCP — create images, manage layers, apply filters, "
         "make selections, add text, and export images"
     ),

@@ -23,7 +23,7 @@ from mcp_anything.libreoffice.core import export as export_mod
 mcp = FastMCP(
     "LibreOffice",
     version="1.0.0",
-    description=(
+    instructions=(
         "Control LibreOffice Writer, Calc, and Impress via MCP — "
         "create documents, spreadsheets, and presentations without "
         "needing LibreOffice installed for authoring."

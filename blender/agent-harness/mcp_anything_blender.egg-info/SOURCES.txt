@@ -4,6 +4,8 @@ mcp_anything/blender/__main__.py
 mcp_anything/blender/server.py
 mcp_anything/blender/state.py
 mcp_anything/blender/core/__init__.py
+mcp_anything/blender/core/animation.py
+mcp_anything/blender/core/lighting.py
 mcp_anything/blender/core/materials.py
 mcp_anything/blender/core/objects.py
 mcp_anything/blender/core/render.py

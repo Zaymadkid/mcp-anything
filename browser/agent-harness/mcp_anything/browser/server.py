@@ -25,7 +25,7 @@ from mcp_anything.browser.core import network as network_mod
 mcp = FastMCP(
     "Browser",
     version="1.0.0",
-    description=(
+    instructions=(
         "Control any website via MCP — navigate pages, interact with elements, "
         "fill forms, manage cookies and storage, intercept network requests"
     ),

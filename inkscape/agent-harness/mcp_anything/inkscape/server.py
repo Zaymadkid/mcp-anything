@@ -24,7 +24,7 @@ from mcp_anything.inkscape.core import export as export_mod
 mcp = FastMCP(
     "Inkscape",
     version="1.0.0",
-    description="Create and edit SVG documents via MCP — add shapes, apply styles, transform, and export",
+    instructions="Create and edit SVG documents via MCP — add shapes, apply styles, transform, and export",
 )
 _state = InkscapeState()
 
@@ -70,10 +70,10 @@ def doc_set_canvas(
 
 @mcp.tool()
 def doc_set_viewbox(
+    width: Annotated[float, Field(description="ViewBox width")] = 800,
+    height: Annotated[float, Field(description="ViewBox height")] = 600,
     x: Annotated[float, Field(description="ViewBox origin X")] = 0,
     y: Annotated[float, Field(description="ViewBox origin Y")] = 0,
-    width: Annotated[float, Field(description="ViewBox width")],
-    height: Annotated[float, Field(description="ViewBox height")],
 ) -> dict:
     """Set the SVG viewBox attribute."""
     d = _require_doc()
@@ -179,9 +179,9 @@ def elem_add_path(
 
 @mcp.tool()
 def elem_add_text(
+    text: Annotated[str, Field(description="Text content")] = "Text",
     x: Annotated[float, Field(description="X position")] = 0,
     y: Annotated[float, Field(description="Y position")] = 0,
-    text: Annotated[str, Field(description="Text content")],
     font_family: Annotated[str, Field(description="Font family")] = "sans-serif",
     font_size: Annotated[float, Field(description="Font size in pixels", gt=0)] = 16,
     id: Annotated[Optional[str], Field(description="Element ID")] = None,
