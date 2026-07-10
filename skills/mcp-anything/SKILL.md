@@ -417,8 +417,36 @@ class TestDomain:
             domain_mod.remove_thing(p, 0)
 ```
 
-Run tests: `pytest <software>/agent-harness/ -v`  
-**All tests must pass before moving on.**
+### The Run → Fix → Loop (MANDATORY)
+
+After writing the tests, do NOT just say "run this" and move on.
+**You run the tests yourself, read the output, fix every failure, and loop until zero failures.**
+
+```
+Loop:
+  1. Run:  pytest <software>/agent-harness/ -v --tb=short
+  2. Read the output completely
+  3. If any failures:
+       - Read each failure message carefully
+       - Identify whether the bug is in the TEST or the CORE MODULE
+         (tests should match what the code actually does — fix the code, not the test,
+          unless the test itself has a logic error)
+       - Fix the file that's wrong
+       - Go back to step 1
+  4. If 0 failures → move to Phase 6
+```
+
+**Fix rules:**
+- `AssertionError` → usually the core module logic is wrong, fix the module
+- `ImportError` → missing import or wrong module path, fix the import
+- `TypeError` → wrong number of args or wrong types, fix the function signature
+- `KeyError` / `IndexError` → off-by-one or missing key in a dict, fix the data structure
+- A test that was written wrong → fix the test so it correctly tests the real behavior
+- **Never delete a test to make it pass** — fix the underlying issue
+
+**Never leave this phase with failures.** If you're stuck on one failure after 3 attempts, explain what's happening and ask the user for guidance instead of skipping it.
+
+**Target: 100+ tests, 0 failures.**
 
 ---
 
