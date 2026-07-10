@@ -1,2 +1,0 @@
-[console_scripts]
-mcp-anything-gimp = mcp_anything.gimp.server:mcp.run

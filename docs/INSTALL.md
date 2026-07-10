@@ -1,10 +1,13 @@
-# Installing MCP-Anything on Every Platform
+# Installing MCP-Anything
 
-One-line install on any platform, then add to your IDE. All 9 servers work everywhere.
+Generated servers work in every IDE and agent that supports MCP.
+Pick your platform below for copy-paste config.
 
 ---
 
-## Auto-Installer (Recommended)
+## Auto-Installer
+
+Detects your IDE and configures it automatically.
 
 **macOS / Linux:**
 ```bash
@@ -16,205 +19,227 @@ curl -fsSL https://raw.githubusercontent.com/Zaymadkid/mcp-anything/master/insta
 iex (iwr https://raw.githubusercontent.com/Zaymadkid/mcp-anything/master/install/install.ps1)
 ```
 
-The installer detects your IDE and configures it automatically.
-
 ---
 
-## Manual Install
+## Install a Server
 
 ```bash
-# Install any combination of servers
-pip install mcp-anything-blender mcp-anything-gimp mcp-anything-browser
-pip install mcp-anything-libreoffice mcp-anything-obs mcp-anything-inkscape
-pip install mcp-anything-godot mcp-anything-unity mcp-anything-clihub
-
-# Or install the hub to manage them
-pip install mcp-anything-hub
-mcp-hub install blender
+pip install mcp-anything-blender      # or any other server name
+pip install mcp-anything-hub          # browse & manage all servers
+mcp-hub list
+mcp-hub install godot
 ```
 
 ---
 
-## Platform Setup
+## Claude Desktop
 
-### Claude Desktop
-
-`~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)  
-`%APPDATA%\Claude\claude_desktop_config.json` (Windows)
+**Config path:**
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 
 ```json
 {
   "mcpServers": {
-    "mcp-anything-blender":     { "command": "python", "args": ["-m", "mcp_anything.blender"] },
-    "mcp-anything-gimp":        { "command": "python", "args": ["-m", "mcp_anything.gimp"] },
-    "mcp-anything-browser":     { "command": "python", "args": ["-m", "mcp_anything.browser"] },
-    "mcp-anything-libreoffice": { "command": "python", "args": ["-m", "mcp_anything.libreoffice"] },
-    "mcp-anything-obs":         { "command": "python", "args": ["-m", "mcp_anything.obs"] },
-    "mcp-anything-inkscape":    { "command": "python", "args": ["-m", "mcp_anything.inkscape"] },
-    "mcp-anything-godot":       { "command": "python", "args": ["-m", "mcp_anything.godot"] },
-    "mcp-anything-unity":       { "command": "python", "args": ["-m", "mcp_anything.unity"] },
-    "mcp-anything-clihub":      { "command": "python", "args": ["-m", "mcp_anything.clihub"] }
+    "blender":     { "command": "python", "args": ["-m", "mcp_anything.blender"] },
+    "gimp":        { "command": "python", "args": ["-m", "mcp_anything.gimp"] },
+    "godot":       { "command": "python", "args": ["-m", "mcp_anything.godot"] },
+    "unity":       { "command": "python", "args": ["-m", "mcp_anything.unity"] },
+    "browser":     { "command": "python", "args": ["-m", "mcp_anything.browser"] },
+    "libreoffice": { "command": "python", "args": ["-m", "mcp_anything.libreoffice"] },
+    "obs":         { "command": "python", "args": ["-m", "mcp_anything.obs"] },
+    "inkscape":    { "command": "python", "args": ["-m", "mcp_anything.inkscape"] },
+    "clihub":      { "command": "python", "args": ["-m", "mcp_anything.clihub"] }
   }
 }
 ```
 
+Restart Claude Desktop after editing.
+
 ---
 
-### OpenCode
+## OpenCode
 
-`~/.config/opencode/opencode.jsonc`
+**Add the skill (generator) and any servers you want:**
 
+`~/.config/opencode/opencode.jsonc`:
 ```jsonc
 {
+  "plugin": [
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    "mcp-anything@git+https://github.com/Zaymadkid/mcp-anything.git"
+  ],
   "mcp": {
-    "mcp-anything-blender":     { "type": "local", "command": ["python", "-m", "mcp_anything.blender"] },
-    "mcp-anything-gimp":        { "type": "local", "command": ["python", "-m", "mcp_anything.gimp"] },
-    "mcp-anything-browser":     { "type": "local", "command": ["python", "-m", "mcp_anything.browser"] },
-    "mcp-anything-libreoffice": { "type": "local", "command": ["python", "-m", "mcp_anything.libreoffice"] },
-    "mcp-anything-obs":         { "type": "local", "command": ["python", "-m", "mcp_anything.obs"] },
-    "mcp-anything-inkscape":    { "type": "local", "command": ["python", "-m", "mcp_anything.inkscape"] },
-    "mcp-anything-godot":       { "type": "local", "command": ["python", "-m", "mcp_anything.godot"] },
-    "mcp-anything-unity":       { "type": "local", "command": ["python", "-m", "mcp_anything.unity"] },
-    "mcp-anything-clihub":      { "type": "local", "command": ["python", "-m", "mcp_anything.clihub"] }
+    "blender": { "type": "local", "command": ["python", "-m", "mcp_anything.blender"] },
+    "godot":   { "type": "local", "command": ["python", "-m", "mcp_anything.godot"] }
+  }
+}
+```
+
+The plugin gives you the `mcp-anything` skill — just say *"make me an MCP server for X"*.
+
+---
+
+## Cursor
+
+`~/.cursor/mcp.json`:
+```json
+{
+  "mcpServers": {
+    "blender":  { "command": "python", "args": ["-m", "mcp_anything.blender"] },
+    "godot":    { "command": "python", "args": ["-m", "mcp_anything.godot"] },
+    "unity":    { "command": "python", "args": ["-m", "mcp_anything.unity"] },
+    "browser":  { "command": "python", "args": ["-m", "mcp_anything.browser"] },
+    "clihub":   { "command": "python", "args": ["-m", "mcp_anything.clihub"] }
   }
 }
 ```
 
 ---
 
-### Cursor
+## Windsurf (Codeium)
 
-`~/.cursor/mcp.json`
+`~/.codeium/windsurf/mcp_config.json` — same format as Cursor above.
+
+---
+
+## VS Code + GitHub Copilot
+
+Native MCP support added in VS Code 1.99+.
+
+**Workspace** (`.vscode/mcp.json`):
+```json
+{
+  "servers": {
+    "blender":  { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.blender"] },
+    "godot":    { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.godot"] },
+    "browser":  { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.browser"] }
+  }
+}
+```
+
+**Global** (User Settings JSON):
+```json
+{
+  "mcp.servers": {
+    "blender": { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.blender"] }
+  }
+}
+```
+
+---
+
+## VS Code + Cline
+
+1. Install [Cline](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev)
+2. Open Cline → Settings icon → MCP Servers → Edit JSON:
 
 ```json
 {
   "mcpServers": {
-    "mcp-anything-blender":  { "command": "python", "args": ["-m", "mcp_anything.blender"] },
-    "mcp-anything-godot":    { "command": "python", "args": ["-m", "mcp_anything.godot"] },
-    "mcp-anything-unity":    { "command": "python", "args": ["-m", "mcp_anything.unity"] },
-    "mcp-anything-browser":  { "command": "python", "args": ["-m", "mcp_anything.browser"] },
-    "mcp-anything-clihub":   { "command": "python", "args": ["-m", "mcp_anything.clihub"] }
+    "blender":  { "command": "python", "args": ["-m", "mcp_anything.blender"], "disabled": false },
+    "godot":    { "command": "python", "args": ["-m", "mcp_anything.godot"],   "disabled": false },
+    "unity":    { "command": "python", "args": ["-m", "mcp_anything.unity"],   "disabled": false },
+    "browser":  { "command": "python", "args": ["-m", "mcp_anything.browser"], "disabled": false },
+    "clihub":   { "command": "python", "args": ["-m", "mcp_anything.clihub"],  "disabled": false }
   }
 }
 ```
 
 ---
 
-### Windsurf (Codeium)
+## VS Code + Continue.dev
 
-`~/.codeium/windsurf/mcp_config.json`
-
-Same format as Cursor above.
-
----
-
-### VS Code + Continue.dev
-
-1. Install [Continue.dev extension](https://marketplace.visualstudio.com/items?itemName=Continue.continue)
-2. Or install the MCP-Anything VS Code extension (see `plugins/vscode/`)
-3. Edit `~/.continue/config.json`:
+1. Install [Continue](https://marketplace.visualstudio.com/items?itemName=Continue.continue)
+2. Edit `~/.continue/config.json`:
 
 ```json
 {
   "mcpServers": [
-    { "name": "mcp-anything-blender",  "command": "python", "args": ["-m", "mcp_anything.blender"] },
-    { "name": "mcp-anything-godot",    "command": "python", "args": ["-m", "mcp_anything.godot"] },
-    { "name": "mcp-anything-unity",    "command": "python", "args": ["-m", "mcp_anything.unity"] },
-    { "name": "mcp-anything-browser",  "command": "python", "args": ["-m", "mcp_anything.browser"] },
-    { "name": "mcp-anything-clihub",   "command": "python", "args": ["-m", "mcp_anything.clihub"] }
+    { "name": "blender",  "command": "python", "args": ["-m", "mcp_anything.blender"] },
+    { "name": "godot",    "command": "python", "args": ["-m", "mcp_anything.godot"] },
+    { "name": "unity",    "command": "python", "args": ["-m", "mcp_anything.unity"] },
+    { "name": "browser",  "command": "python", "args": ["-m", "mcp_anything.browser"] },
+    { "name": "clihub",   "command": "python", "args": ["-m", "mcp_anything.clihub"] }
   ]
 }
 ```
 
 ---
 
-### VS Code + Cline
+## VS Code + Roo Code
 
-1. Install [Cline extension](https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev)
-2. Open Cline settings → MCP Servers → Edit JSON:
+Same format as Cline. Settings → Roo Code → MCP Servers.
 
+---
+
+## VS Code + Augment Code
+
+1. Install [Augment Code](https://marketplace.visualstudio.com/items?itemName=augment.vscode-augment)
+2. Settings → Augment → MCP → Add server:
+   - Name: `mcp-anything-blender`
+   - Command: `python`
+   - Args: `-m mcp_anything.blender`
+
+---
+
+## JetBrains AI Assistant
+
+AI Assistant MCP support available in 2024.3+.
+
+**Settings → Tools → AI Assistant → Model Context Protocol → +**
+
+Or via config file `~/.config/JetBrains/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "mcp-anything-blender":  { "command": "python", "args": ["-m", "mcp_anything.blender"], "disabled": false },
-    "mcp-anything-godot":    { "command": "python", "args": ["-m", "mcp_anything.godot"],   "disabled": false },
-    "mcp-anything-unity":    { "command": "python", "args": ["-m", "mcp_anything.unity"],   "disabled": false },
-    "mcp-anything-browser":  { "command": "python", "args": ["-m", "mcp_anything.browser"], "disabled": false },
-    "mcp-anything-clihub":   { "command": "python", "args": ["-m", "mcp_anything.clihub"],  "disabled": false }
+    "blender":  { "command": "python", "args": ["-m", "mcp_anything.blender"] },
+    "godot":    { "command": "python", "args": ["-m", "mcp_anything.godot"] },
+    "unity":    { "command": "python", "args": ["-m", "mcp_anything.unity"] },
+    "browser":  { "command": "python", "args": ["-m", "mcp_anything.browser"] }
   }
 }
 ```
 
----
-
-### VS Code + GitHub Copilot (MCP Preview)
-
-In `.vscode/mcp.json` (workspace) or User Settings:
-
-```json
-{
-  "servers": {
-    "mcp-anything-blender":  { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.blender"] },
-    "mcp-anything-godot":    { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.godot"] },
-    "mcp-anything-unity":    { "type": "stdio", "command": "python", "args": ["-m", "mcp_anything.unity"] }
-  }
-}
-```
+Works in: IntelliJ IDEA, PyCharm, WebStorm, GoLand, Rider, CLion, DataGrip, Android Studio.
 
 ---
 
-### JetBrains IDEs (IntelliJ, PyCharm, WebStorm, etc.)
-
-JetBrains AI Assistant supports MCP as of 2024.3+.
-
-1. Go to **Settings → Tools → AI Assistant → Model Context Protocol**
-2. Click **+** to add each server:
-   - Name: `mcp-anything-godot`
-   - Command: `python -m mcp_anything.godot`
-3. Repeat for each server you want.
-
-Or use the config file at `~/.config/JetBrains/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "mcp-anything-godot":   { "command": "python", "args": ["-m", "mcp_anything.godot"] },
-    "mcp-anything-unity":   { "command": "python", "args": ["-m", "mcp_anything.unity"] },
-    "mcp-anything-blender": { "command": "python", "args": ["-m", "mcp_anything.blender"] }
-  }
-}
-```
-
----
-
-### Zed
+## Zed
 
 `~/.config/zed/settings.json`:
-
 ```json
 {
   "context_servers": {
-    "mcp-anything-blender":  { "command": { "path": "python", "args": ["-m", "mcp_anything.blender"] } },
-    "mcp-anything-godot":    { "command": { "path": "python", "args": ["-m", "mcp_anything.godot"] } },
-    "mcp-anything-unity":    { "command": { "path": "python", "args": ["-m", "mcp_anything.unity"] } },
-    "mcp-anything-browser":  { "command": { "path": "python", "args": ["-m", "mcp_anything.browser"] } }
+    "blender": {
+      "command": { "path": "python", "args": ["-m", "mcp_anything.blender"] }
+    },
+    "godot": {
+      "command": { "path": "python", "args": ["-m", "mcp_anything.godot"] }
+    },
+    "unity": {
+      "command": { "path": "python", "args": ["-m", "mcp_anything.unity"] }
+    },
+    "browser": {
+      "command": { "path": "python", "args": ["-m", "mcp_anything.browser"] }
+    }
   }
 }
 ```
 
 ---
 
-### Neovim + avante.nvim
-
-In your `init.lua`:
+## Neovim — avante.nvim
 
 ```lua
+-- init.lua
 require('avante').setup({
   mcp = {
     servers = {
-      ["mcp-anything-blender"] = { command = "python", args = {"-m", "mcp_anything.blender"} },
-      ["mcp-anything-godot"]   = { command = "python", args = {"-m", "mcp_anything.godot"} },
-      ["mcp-anything-browser"] = { command = "python", args = {"-m", "mcp_anything.browser"} },
+      ["blender"] = { command = "python", args = {"-m", "mcp_anything.blender"} },
+      ["godot"]   = { command = "python", args = {"-m", "mcp_anything.godot"} },
+      ["unity"]   = { command = "python", args = {"-m", "mcp_anything.unity"} },
+      ["browser"] = { command = "python", args = {"-m", "mcp_anything.browser"} },
     }
   }
 })
@@ -222,7 +247,7 @@ require('avante').setup({
 
 ---
 
-### Neovim + codecompanion.nvim
+## Neovim — codecompanion.nvim
 
 ```lua
 require('codecompanion').setup({
@@ -231,9 +256,9 @@ require('codecompanion').setup({
       tools = {
         mcp = {
           servers = {
-            { name = "blender",  cmd = {"python", "-m", "mcp_anything.blender"} },
-            { name = "godot",    cmd = {"python", "-m", "mcp_anything.godot"} },
-            { name = "unity",    cmd = {"python", "-m", "mcp_anything.unity"} },
+            { name = "blender", cmd = {"python", "-m", "mcp_anything.blender"} },
+            { name = "godot",   cmd = {"python", "-m", "mcp_anything.godot"} },
+            { name = "unity",   cmd = {"python", "-m", "mcp_anything.unity"} },
           }
         }
       }
@@ -244,64 +269,112 @@ require('codecompanion').setup({
 
 ---
 
-### Remote / SSE Transport
+## Emacs — gptel
 
-Run MCP-Anything as a remote server any agent connects to over HTTP:
-
-```bash
-# Start server on port 8080
-python -m mcp_anything.blender --transport sse --host 0.0.0.0 --port 8080
-
-# Connect from any MCP client via URL
+```elisp
+(setq gptel-mcp-servers
+  '(("blender"  :command "python" :args ("-m" "mcp_anything.blender"))
+    ("godot"    :command "python" :args ("-m" "mcp_anything.godot"))
+    ("browser"  :command "python" :args ("-m" "mcp_anything.browser"))))
 ```
 
-Remote config for Claude Desktop / Cursor:
+---
+
+## Amazon Q Developer
+
+Settings → MCP → Add server:
+- Transport: stdio
+- Command: `python -m mcp_anything.blender`
+
+---
+
+## Sourcegraph Cody
+
+`~/.config/cody/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "blender-remote": {
-      "url": "http://your-server:8080/sse"
-    }
+    "blender": { "command": "python", "args": ["-m", "mcp_anything.blender"] }
   }
 }
 ```
 
 ---
 
-## VS Code Extension
+## Raycast AI
 
-Install the MCP-Anything VS Code extension for one-click install and configuration:
+1. Install Raycast + AI subscription
+2. Extensions → MCP → Add server
+3. Command: `python`, Args: `-m mcp_anything.blender`
+
+---
+
+## ChatGPT (OpenAI)
+
+OpenAI supports MCP via the Responses API.
+
+```python
+from openai import OpenAI
+client = OpenAI()
+
+# Connect to MCP server
+response = client.responses.create(
+    model="gpt-4o",
+    tools=[{"type": "mcp", "server": {"command": "python", "args": ["-m", "mcp_anything.blender"]}}],
+    messages=[{"role": "user", "content": "Create a sphere in Blender"}]
+)
+```
+
+---
+
+## Remote / SSE Transport
+
+Run on a server, connect from anywhere:
 
 ```bash
-cd plugins/vscode
-npm install
-npm run package   # generates mcp-anything.vsix
+python -m mcp_anything.blender --transport sse --host 0.0.0.0 --port 8080
+```
+
+Connect any MCP client:
+```json
+{
+  "mcpServers": {
+    "blender-remote": { "url": "http://your-server:8080/sse" }
+  }
+}
+```
+
+---
+
+## VS Code Extension (Optional)
+
+Install the MCP-Anything extension for one-click install + auto-config:
+
+```bash
+cd plugins/vscode && npm install && npm run package
 code --install-extension mcp-anything.vsix
 ```
 
-Then use **Ctrl+Shift+P → MCP-Anything: Install Server** to install any server and auto-configure Continue.dev or Cline.
+**Ctrl+Shift+P → MCP-Anything: Install Server** — picks from list, installs via pip, configures Cline or Continue.dev automatically.
 
 ---
 
 ## Troubleshooting
 
-**"Module not found: mcp_anything.xxx"**
+**Server not found:**
 ```bash
-pip install mcp-anything-xxx  # install the specific server
-python -c "import mcp_anything.xxx"  # verify it works
+pip install mcp-anything-<name>
+python -c "import mcp_anything.<name>"   # verify import works
 ```
 
-**Server not appearing in IDE**
-- Restart the IDE after adding to config
-- Check the Python path in config matches your environment
-- On Windows, use full path: `C:\Python311\python.exe`
+**Wrong Python path:** Use absolute path in config, e.g. `C:\Python311\python.exe`
 
-**FastMCP version errors**
+**FastMCP errors:**
 ```bash
 pip install "fastmcp>=2.0" --upgrade
 ```
 
-**Check server health:**
+**Test that a server starts:**
 ```bash
 python -m mcp_anything.blender --help
 ```

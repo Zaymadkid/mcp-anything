@@ -1,2 +1,0 @@
-[console_scripts]
-mcp-anything-obs = mcp_anything.obs.server:mcp.run

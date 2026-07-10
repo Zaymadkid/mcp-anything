@@ -1,9 +1,0 @@
-Metadata-Version: 2.4
-Name: mcp-anything-blender
-Version: 1.0.0
-Summary: MCP server harness for Blender — control 3D scenes via MCP protocol
-Requires-Python: >=3.10
-Requires-Dist: fastmcp>=2.0
-Dynamic: requires-dist
-Dynamic: requires-python
-Dynamic: summary

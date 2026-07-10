@@ -1,2 +1,0 @@
-[console_scripts]
-mcp-anything-blender = mcp_anything.blender.server:mcp.run
