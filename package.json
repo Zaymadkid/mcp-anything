@@ -1,0 +1,7 @@
+{
+  "name": "mcp-anything",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MCP-Anything: Generate MCP servers for any software. Tell your AI 'make me an MCP server for X' and it builds one.",
+  "main": ".opencode/plugins/mcp-anything.js"
+}

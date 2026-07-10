@@ -1,121 +1,472 @@
 ---
 name: mcp-anything
 description: >
-  Use this skill when you need to control any software (Blender, GIMP, OBS, etc.) via MCP tools,
-  or when you need to generate an MCP server harness for software that doesn't have one yet.
-  Trigger on: "control blender via MCP", "generate MCP server for X", "make X agent-native",
-  "install mcp-anything-X", "use MCP-Anything harness".
+  Use this skill whenever the user wants to generate an MCP server for any software,
+  CLI tool, REST API, game engine, or application. Trigger on: "make me an MCP server
+  for X", "generate MCP tools for X", "make X agent-native", "create MCP harness for X",
+  "wrap X as MCP", "add MCP support for X".
 ---
 
 # MCP-Anything Skill
 
-MCP-Anything makes any software MCP-native — so AI agents can control it directly via typed MCP tools.
+Generate a complete, pip-installable MCP server for any software in 7 phases.
+The output is a `mcp-anything-<software>` package with typed FastMCP tools, undo/redo state,
+100+ passing tests, and ready-to-paste MCP client configs.
 
-## Quick Start
+## What You're Building
 
-### Use an existing MCP server harness
-
-1. Check the registry:
-   ```bash
-   mcp-hub list
-   mcp-hub search blender
-   ```
-
-2. Install:
-   ```bash
-   pip install mcp-anything-blender
-   ```
-
-3. Add to your MCP client config and start using the tools.
-
-### Generate a new MCP server harness
-
-Read HARNESS.md and follow the 7-phase process:
-1. Analyze the target software
-2. Design the MCP server architecture
-3. Implement using FastMCP
-4. Write tests
-5. Generate SKILL.md
-6. Publish
-
-## Available Servers
-
-| Name | Software | Key Tools |
-|------|----------|-----------|
-| blender | Blender 3D | scene_create, object_add, render_execute |
-| gimp | GIMP | image_create, layer_add, filter_apply, export_image |
-| obs | OBS Studio | scene_create, source_add, recording_start |
-
-## Using the Blender MCP Server
-
-After installing `mcp-anything-blender` and configuring it as an MCP server:
+Every generated server has this structure:
 
 ```
-# Create a scene
-scene_create(name="MyScene", engine="CYCLES")
-
-# Add objects
-object_add(mesh_type="cube", location="0,0,1")
-object_add(mesh_type="sphere", location="3,0,0")
-
-# Create and assign materials
-material_create(name="Red", color="1,0,0,1")
-material_assign(material_index=0, object_index=0)
-
-# Render
-render_execute(output_path="/tmp/render.png")
-# Then run the returned blender --background --python command
+<software>/agent-harness/
+├── <SOFTWARE>.md              # Architecture analysis SOP
+├── setup.py                   # pip install mcp-anything-<software>
+├── mcp-config.json            # Claude Desktop / OpenCode / Cursor configs
+└── mcp_anything/              # NO __init__.py here (PEP 420 namespace)
+    └── <software>/
+        ├── __init__.py
+        ├── __main__.py        # python -m mcp_anything.<software>
+        ├── server.py          # FastMCP: tools, resources, prompts
+        ├── state.py           # MCPState: 50-level undo/redo
+        └── core/              # Domain modules — pure dict operations
+            ├── __init__.py
+            └── *.py           # one file per domain (scene, layer, track, etc.)
+        └── tests/
+            ├── __init__.py
+            └── test_tools.py  # 100+ tests, all must pass
 ```
 
-## Tool Naming Convention
+---
 
-All MCP-Anything tools follow `{domain}_{verb}` naming:
-- `scene_create`, `scene_open`, `scene_save`, `scene_info`
-- `object_add`, `object_remove`, `object_transform`, `object_list`
-- `material_create`, `material_assign`, `material_list`
-- `render_settings`, `render_execute`, `render_list_presets`
-- `session_undo`, `session_redo`, `session_status`
+## Phase 1 — Software Analysis
 
-## State Management
+Study the software. Write `<SOFTWARE>.md` covering:
 
-All harnesses maintain stateful sessions with:
-- Undo/redo (50-level stack)
-- Project persistence (JSON files)
-- Modified tracking
+- **What is the data model?** What does "a project" look like as a Python dict?
+- **What are the key domains?** (e.g. scenes, objects, tracks, layers, nodes)
+- **What are the main operations?** CRUD per domain + cross-domain operations
+- **How does the real software run?** (CLI flags, headless mode, API, subprocess)
 
-Use `session_undo()` to revert any mistake.
+**Key rule:** all core operations work on plain Python dicts. No actual software install needed for tests.
 
-## Generating a New Harness
+---
 
-To make new software MCP-native:
-1. Read `HARNESS.md` in this repository
-2. Follow the 7-phase methodology
-3. Use FastMCP (`pip install fastmcp`)
-4. Name the package `mcp-anything-<software>`
-5. Submit a PR to add to the registry
+## Phase 2 — Architecture Design
 
-## MCP Client Configuration
+Design the MCP surface:
 
-### Claude Desktop
+**Tools** (one per operation):
+- Naming: `{domain}_{verb}` — `scene_create`, `track_add`, `node_remove`
+- Every tool returns a `dict` (JSON-serializable)
+- Group by domain: scene tools, layer tools, filter tools, etc.
+
+**Resources** (read-only state, no side effects):
+- URIs: `<software>://{domain}/current` or `<software>://{domain}/list`
+- At least 2 resources per server
+
+**Prompts** (guided workflow templates):
+- At least 1 prompt showing a complete workflow
+- Returns a string with step-by-step tool call sequence
+
+**State model:**
+- One `MCPState` subclass per server
+- Holds project dict + 50-level undo/redo stack
+
+---
+
+## Phase 3 — Implementation
+
+### `state.py` — Copy this pattern exactly:
+
+```python
+import copy, json, os
+from typing import Optional
+
+class <Software>State:
+    def __init__(self):
+        self._project: dict = {}
+        self._project_path: Optional[str] = None
+        self._undo_stack: list = []
+        self._redo_stack: list = []
+        self._modified: bool = False
+
+    def snapshot(self, description: str = "") -> None:
+        self._undo_stack.append({"desc": description, "data": copy.deepcopy(self._project)})
+        if len(self._undo_stack) > 50:
+            self._undo_stack.pop(0)
+        self._redo_stack.clear()
+        self._modified = True
+
+    def undo(self) -> str:
+        if not self._undo_stack:
+            raise RuntimeError("Nothing to undo")
+        entry = self._undo_stack.pop()
+        self._redo_stack.append({"desc": entry["desc"], "data": copy.deepcopy(self._project)})
+        self._project = entry["data"]
+        return entry["desc"]
+
+    def redo(self) -> str:
+        if not self._redo_stack:
+            raise RuntimeError("Nothing to redo")
+        entry = self._redo_stack.pop()
+        self._undo_stack.append({"desc": entry["desc"], "data": copy.deepcopy(self._project)})
+        self._project = entry["data"]
+        return entry["desc"]
+
+    @property
+    def project(self) -> dict:
+        return self._project
+
+    def has_project(self) -> bool:
+        return bool(self._project)
+
+    def set_project(self, data: dict, path: Optional[str] = None):
+        self._project = data
+        self._project_path = path
+        self._modified = False
+
+    def save(self, path: Optional[str] = None) -> str:
+        save_path = path or self._project_path
+        if not save_path:
+            raise RuntimeError("No save path")
+        os.makedirs(os.path.dirname(os.path.abspath(save_path)), exist_ok=True)
+        with open(save_path, "w") as f:
+            json.dump(self._project, f, indent=2)
+        self._project_path = save_path
+        self._modified = False
+        return save_path
+
+    def status(self) -> dict:
+        return {
+            "has_project": self.has_project(),
+            "modified": self._modified,
+            "undo_levels": len(self._undo_stack),
+            "redo_levels": len(self._redo_stack),
+        }
+```
+
+### `server.py` — FastMCP server template:
+
+```python
+from fastmcp import FastMCP
+from typing import Annotated, Optional
+from pydantic import Field
+import json
+
+from mcp_anything.<software>.state import <Software>State
+from mcp_anything.<software>.core import <domain> as domain_mod
+
+mcp = FastMCP("<Software>", version="1.0.0",
+              instructions="One-line description of what this server does.")
+_state = <Software>State()
+
+def _require_project() -> dict:
+    if not _state.has_project():
+        raise RuntimeError("No active project. Call project_create first.")
+    return _state.project
+
+# ── Tools ────────────────────────────────────────────────────────
+
+@mcp.tool()
+def project_create(
+    name: Annotated[str, Field(description="Project name")] = "untitled",
+) -> dict:
+    """Create a new project. Returns project info."""
+    project = domain_mod.create_project(name=name)
+    _state.set_project(project)
+    return domain_mod.get_info(project)
+
+@mcp.tool()
+def thing_add(
+    thing_type: Annotated[str, Field(description="Type of thing to add")],
+    name: Annotated[Optional[str], Field(description="Name (auto-generated if omitted)")] = None,
+) -> dict:
+    """Add a thing to the project."""
+    project = _require_project()
+    _state.snapshot(f"Add {thing_type}")
+    return domain_mod.add_thing(project, thing_type=thing_type, name=name)
+
+@mcp.tool()
+def session_undo() -> dict:
+    """Undo the last operation."""
+    return {"undone": _state.undo(), **_state.status()}
+
+@mcp.tool()
+def session_redo() -> dict:
+    """Redo the last undone operation."""
+    return {"redone": _state.redo(), **_state.status()}
+
+@mcp.tool()
+def session_status() -> dict:
+    """Get session status."""
+    return _state.status()
+
+# ── Resources ────────────────────────────────────────────────────
+
+@mcp.resource("<software>://project/current")
+def resource_project() -> str:
+    if not _state.has_project():
+        return json.dumps({"error": "No project"})
+    return json.dumps(domain_mod.get_info(_state.project), indent=2)
+
+# ── Prompts ──────────────────────────────────────────────────────
+
+@mcp.prompt()
+def main_workflow() -> str:
+    """Guide the agent through a complete workflow."""
+    return """Step-by-step workflow:
+1. project_create(name="MyProject")
+2. thing_add(thing_type="example")
+3. session_status()  # check what you have
+4. session_undo()    # undo any mistake
+"""
+
+if __name__ == "__main__":
+    mcp.run()
+```
+
+### Core module pattern (`core/<domain>.py`):
+
+```python
+"""<Domain> operations — pure dict, no external deps."""
+import time
+from typing import Optional
+
+VALID_TYPES = ["type_a", "type_b", "type_c"]
+
+def create_project(name: str = "untitled") -> dict:
+    if not name:
+        raise ValueError("Name cannot be empty")
+    return {
+        "name": name,
+        "created_at": time.time(),
+        "things": [],
+    }
+
+def get_info(project: dict) -> dict:
+    return {
+        "name": project.get("name"),
+        "thing_count": len(project.get("things", [])),
+    }
+
+def add_thing(project: dict, thing_type: str, name: Optional[str] = None) -> dict:
+    if thing_type not in VALID_TYPES:
+        raise ValueError(f"Unknown type: {thing_type}. Must be one of {VALID_TYPES}")
+    things = project.setdefault("things", [])
+    idx = len(things)
+    thing = {
+        "index": idx,
+        "name": name or f"{thing_type}{idx}",
+        "type": thing_type,
+    }
+    things.append(thing)
+    return thing
+
+def remove_thing(project: dict, index: int) -> dict:
+    things = project.get("things", [])
+    if index < 0 or index >= len(things):
+        raise IndexError(f"Index {index} out of range")
+    removed = things.pop(index)
+    for i, t in enumerate(things):
+        t["index"] = i
+    return removed
+
+def list_things(project: dict) -> list:
+    return project.get("things", [])
+```
+
+---
+
+## Phase 4 — Test Planning
+
+Plan tests for every function. Aim for 100+ tests. Categories:
+
+- **State tests**: snapshot/undo/redo/stack-limit/save-load
+- **Create tests**: valid inputs, invalid inputs, edge cases
+- **CRUD tests**: add/remove/get/list for every domain object
+- **Validation tests**: every ValueError, IndexError, RuntimeError path
+- **Integration tests**: multi-step workflows
+
+---
+
+## Phase 5 — Test Implementation
+
+```python
+"""Tests for <Software> MCP server."""
+import pytest
+from mcp_anything.<software>.state import <Software>State
+from mcp_anything.<software>.core import <domain> as domain_mod
+
+class TestState:
+    def test_undo(self):
+        s = <Software>State()
+        s.set_project({"val": 1})
+        s.snapshot("before")
+        s.project["val"] = 2
+        s.undo()
+        assert s.project["val"] == 1
+
+    def test_undo_empty_raises(self):
+        s = <Software>State()
+        with pytest.raises(RuntimeError):
+            s.undo()
+
+    def test_redo(self):
+        s = <Software>State()
+        s.set_project({"val": 1})
+        s.snapshot("before")
+        s.project["val"] = 2
+        s.undo()
+        s.redo()
+        assert s.project["val"] == 2
+
+class TestDomain:
+    def test_create_valid(self):
+        p = domain_mod.create_project("Test")
+        assert p["name"] == "Test"
+
+    def test_create_empty_name_raises(self):
+        with pytest.raises(ValueError):
+            domain_mod.create_project("")
+
+    def test_add_valid_type(self):
+        p = domain_mod.create_project("P")
+        t = domain_mod.add_thing(p, "type_a")
+        assert t["type"] == "type_a"
+        assert len(domain_mod.list_things(p)) == 1
+
+    def test_add_invalid_type_raises(self):
+        p = domain_mod.create_project("P")
+        with pytest.raises(ValueError):
+            domain_mod.add_thing(p, "invalid_type")
+
+    def test_remove(self):
+        p = domain_mod.create_project("P")
+        domain_mod.add_thing(p, "type_a")
+        domain_mod.add_thing(p, "type_b")
+        domain_mod.remove_thing(p, 0)
+        things = domain_mod.list_things(p)
+        assert len(things) == 1
+        assert things[0]["index"] == 0  # re-indexed
+
+    def test_remove_out_of_range(self):
+        p = domain_mod.create_project("P")
+        with pytest.raises(IndexError):
+            domain_mod.remove_thing(p, 0)
+```
+
+Run tests: `pytest <software>/agent-harness/ -v`  
+**All tests must pass before moving on.**
+
+---
+
+## Phase 6 — SKILL.md
+
+Create `skills/mcp-anything-<software>/SKILL.md`:
+
+```markdown
+---
+name: mcp-anything-<software>
+description: Use when controlling <software> via MCP tools
+---
+
+# <Software> MCP Server
+
+Install: `pip install mcp-anything-<software>`
+
+## Tools
+- `project_create` — create a new project
+- `thing_add` — add a thing
+- [list all tools]
+
+## Quick workflow
+1. project_create(name="MyProject")
+2. thing_add(thing_type="type_a")
+3. session_status()
+```
+
+---
+
+## Phase 7 — Package
+
+### `setup.py`:
+```python
+from setuptools import setup, find_namespace_packages
+setup(
+    name="mcp-anything-<software>",
+    version="1.0.0",
+    description="MCP server for <software>",
+    packages=find_namespace_packages(include=["mcp_anything.*"]),
+    python_requires=">=3.10",
+    install_requires=["fastmcp>=2.0"],
+)
+```
+
+### `mcp-config.json`:
 ```json
 {
-  "mcpServers": {
-    "blender": {
-      "command": "python",
-      "args": ["-m", "mcp_anything.blender"]
+  "claude_desktop": {
+    "add_to_mcpServers": {
+      "mcp-anything-<software>": {
+        "command": "python",
+        "args": ["-m", "mcp_anything.<software>"]
+      }
+    }
+  },
+  "opencode": {
+    "add_to_mcp": {
+      "mcp-anything-<software>": {
+        "type": "local",
+        "command": ["python", "-m", "mcp_anything.<software>"]
+      }
     }
   }
 }
 ```
 
-### OpenCode
-```json
-{
-  "mcp": {
-    "blender": {
-      "type": "local",
-      "command": ["python", "-m", "mcp_anything.blender"]
-    }
-  }
-}
+Install locally:
+```bash
+cd <software>/agent-harness
+pip install -e .
+python -m mcp_anything.<software> --help
+```
+
+---
+
+## Critical Rules
+
+1. **No external deps in core modules** — pure Python dicts, no imports of the actual software
+2. **All tools return dict or list** — always JSON-serializable
+3. **All parameters typed** — `Annotated[type, Field(description="...")]`
+4. **snapshot() before every mutation** — enables undo
+5. **Re-index after remove** — always update `index` field after popping from lists
+6. **100+ tests, all passing** — run `pytest` before declaring done
+7. **`instructions=` not `description=`** in `FastMCP()` constructor (FastMCP 3.x)
+8. **PEP 420 namespace** — NO `__init__.py` in the `mcp_anything/` parent directory
+
+## FastMCP Version Notes
+
+FastMCP 3.x uses `instructions=` instead of `description=`:
+```python
+mcp = FastMCP("Name", version="1.0.0", instructions="description here")
+```
+
+## Reference Implementations
+
+Look at these complete working examples in the mcp-anything repo:
+- `blender/agent-harness/` — 3D, multiple domains, bpy script generation
+- `godot/agent-harness/` — game engine, GDScript templates
+- `gimp/agent-harness/` — image editing, filters, layers
+
+## Example: Complete 5-minute build for a simple CLI tool
+
+```
+User: Make me an MCP server for the 'jq' JSON processor
+
+AI follows HARNESS.md:
+Phase 1: jq parses/transforms JSON. Project = {"input_json": str, "queries": [], "output": None}
+Phase 2: Tools: project_create, query_add, query_run, query_list, output_get
+Phase 3: Implement using subprocess to call jq, state holds input + query history
+Phase 5: 80+ tests using mock subprocess
+Phase 7: pip install mcp-anything-jq
 ```
