@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="280" viewBox="0 0 980 280">
+  <defs>
+    <linearGradient id="sbg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="280" fill="url(#sbg)" rx="12"/>
+
+  <!-- Blender card -->
+  <rect x="20" y="20" width="120" height="240" rx="12" fill="#1a0a2e" stroke="#7c3aed" stroke-width="1.5"/>
+  <circle cx="80" cy="75" r="30" fill="#4c1d95" fill-opacity="0.4"/>
+  <text x="80" y="85" text-anchor="middle" font-size="32">🟠</text>
+  <text x="80" y="130" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="white">Blender</text>
+  <text x="80" y="148" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#a78bfa">3D / Render</text>
+  <rect x="28" y="165" width="104" height="26" rx="13" fill="#7c3aed" fill-opacity="0.2"/>
+  <text x="80" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#c4b5fd" font-weight="600">152 tests ✓</text>
+  <text x="80" y="212" text-anchor="middle" font-family="monospace" font-size="10" fill="#6d28d9">29 tools</text>
+  <text x="80" y="228" text-anchor="middle" font-family="monospace" font-size="10" fill="#6d28d9">4 resources</text>
+  <text x="80" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#6d28d9">2 prompts</text>
+
+  <!-- GIMP card -->
+  <rect x="155" y="20" width="120" height="240" rx="12" fill="#1a1200" stroke="#f59e0b" stroke-width="1.5"/>
+  <circle cx="215" cy="75" r="30" fill="#92400e" fill-opacity="0.4"/>
+  <text x="215" y="85" text-anchor="middle" font-size="32">🖼️</text>
+  <text x="215" y="130" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="white">GIMP</text>
+  <text x="215" y="148" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#fbbf24">Image Edit</text>
+  <rect x="163" y="165" width="104" height="26" rx="13" fill="#f59e0b" fill-opacity="0.2"/>
+  <text x="215" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#fde68a" font-weight="600">164 tests ✓</text>
+  <text x="215" y="212" text-anchor="middle" font-family="monospace" font-size="10" fill="#d97706">40 tools</text>
+  <text x="215" y="228" text-anchor="middle" font-family="monospace" font-size="10" fill="#d97706">3 resources</text>
+  <text x="215" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#d97706">2 prompts</text>
+
+  <!-- Browser card -->
+  <rect x="290" y="20" width="120" height="240" rx="12" fill="#001220" stroke="#0891b2" stroke-width="1.5"/>
+  <circle cx="350" cy="75" r="30" fill="#164e63" fill-opacity="0.4"/>
+  <text x="350" y="85" text-anchor="middle" font-size="32">🌐</text>
+  <text x="350" y="130" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="white">Browser</text>
+  <text x="350" y="148" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#67e8f9">Web / Sites</text>
+  <rect x="298" y="165" width="104" height="26" rx="13" fill="#0891b2" fill-opacity="0.2"/>
+  <text x="350" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#a5f3fc" font-weight="600">127 tests ✓</text>
+  <text x="350" y="212" text-anchor="middle" font-family="monospace" font-size="10" fill="#0e7490">36 tools</text>
+  <text x="350" y="228" text-anchor="middle" font-family="monospace" font-size="10" fill="#0e7490">4 resources</text>
+  <text x="350" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#0e7490">3 prompts</text>
+
+  <!-- LibreOffice card -->
+  <rect x="425" y="20" width="120" height="240" rx="12" fill="#001a0a" stroke="#16a34a" stroke-width="1.5"/>
+  <circle cx="485" cy="75" r="30" fill="#14532d" fill-opacity="0.4"/>
+  <text x="485" y="85" text-anchor="middle" font-size="32">📄</text>
+  <text x="485" y="130" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="white">LibreOffice</text>
+  <text x="485" y="148" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#86efac">Office Suite</text>
+  <rect x="433" y="165" width="104" height="26" rx="13" fill="#16a34a" fill-opacity="0.2"/>
+  <text x="485" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#bbf7d0" font-weight="600">150 tests ✓</text>
+  <text x="485" y="212" text-anchor="middle" font-family="monospace" font-size="10" fill="#166534">41 tools</text>
+  <text x="485" y="228" text-anchor="middle" font-family="monospace" font-size="10" fill="#166534">3 resources</text>
+  <text x="485" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#166534">3 prompts</text>
+
+  <!-- OBS card -->
+  <rect x="560" y="20" width="120" height="240" rx="12" fill="#1a0008" stroke="#e11d48" stroke-width="1.5"/>
+  <circle cx="620" cy="75" r="30" fill="#9f1239" fill-opacity="0.4"/>
+  <text x="620" y="85" text-anchor="middle" font-size="32">🎬</text>
+  <text x="620" y="130" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="white">OBS</text>
+  <text x="620" y="148" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#fda4af">Streaming</text>
+  <rect x="568" y="165" width="104" height="26" rx="13" fill="#e11d48" fill-opacity="0.2"/>
+  <text x="620" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#fecdd3" font-weight="600">106 tests ✓</text>
+  <text x="620" y="212" text-anchor="middle" font-family="monospace" font-size="10" fill="#9f1239">32 tools</text>
+  <text x="620" y="228" text-anchor="middle" font-family="monospace" font-size="10" fill="#9f1239">4 resources</text>
+  <text x="620" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#9f1239">2 prompts</text>
+
+  <!-- Inkscape card -->
+  <rect x="695" y="20" width="120" height="240" rx="12" fill="#001616" stroke="#06b6d4" stroke-width="1.5"/>
+  <circle cx="755" cy="75" r="30" fill="#0e7490" fill-opacity="0.4"/>
+  <text x="755" y="85" text-anchor="middle" font-size="32">✏️</text>
+  <text x="755" y="130" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="white">Inkscape</text>
+  <text x="755" y="148" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#67e8f9">SVG Vector</text>
+  <rect x="703" y="165" width="104" height="26" rx="13" fill="#06b6d4" fill-opacity="0.2"/>
+  <text x="755" y="182" text-anchor="middle" font-family="monospace" font-size="12" fill="#a5f3fc" font-weight="600">123 tests ✓</text>
+  <text x="755" y="212" text-anchor="middle" font-family="monospace" font-size="10" fill="#0891b2">30 tools</text>
+  <text x="755" y="228" text-anchor="middle" font-family="monospace" font-size="10" fill="#0891b2">3 resources</text>
+  <text x="755" y="244" text-anchor="middle" font-family="monospace" font-size="10" fill="#0891b2">2 prompts</text>
+
+  <!-- CLI-Hub card (special) -->
+  <rect x="830" y="20" width="130" height="240" rx="12" fill="#1a1400" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="830" y="20" width="130" height="240" rx="12" fill="#f59e0b" fill-opacity="0.05"/>
+  <circle cx="895" cy="75" r="30" fill="#92400e" fill-opacity="0.4"/>
+  <text x="895" y="85" text-anchor="middle" font-size="30">🔗</text>
+  <text x="895" y="128" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="white">CLI-Hub</text>
+  <text x="895" y="146" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#fcd34d">Bridge to</text>
+  <text x="895" y="160" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#fcd34d">clianything.cc</text>
+  <rect x="838" y="172" width="114" height="26" rx="13" fill="#f59e0b" fill-opacity="0.2"/>
+  <text x="895" y="189" text-anchor="middle" font-family="monospace" font-size="12" fill="#fde68a" font-weight="600">107 tests ✓</text>
+  <text x="895" y="215" text-anchor="middle" font-family="monospace" font-size="10" fill="#d97706">50+ CLIs</text>
+  <text x="895" y="231" text-anchor="middle" font-family="monospace" font-size="10" fill="#d97706">20 MCP tools</text>
+  <text x="895" y="247" text-anchor="middle" font-family="monospace" font-size="10" fill="#d97706">auto-bridge</text>
+</svg>

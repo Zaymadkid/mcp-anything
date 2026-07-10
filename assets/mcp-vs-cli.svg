@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="redgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7f1d1d"/>
+      <stop offset="100%" style="stop-color:#450a0a"/>
+    </linearGradient>
+    <linearGradient id="greengrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#14532d"/>
+      <stop offset="100%" style="stop-color:#052e16"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="440" fill="url(#bg2)" rx="16"/>
+
+  <!-- Title -->
+  <text x="450" y="48" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="800" fill="white">CLI Tools vs MCP-Anything</text>
+  <text x="450" y="72" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" fill="#64748b">Why MCP is the right protocol for AI agents</text>
+
+  <!-- Left card: CLI Tools -->
+  <rect x="30" y="95" width="370" height="315" rx="12" fill="url(#redgrad)" stroke="#ef4444" stroke-width="1" stroke-opacity="0.4" filter="url(#shadow)"/>
+
+  <text x="215" y="132" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="700" fill="#fca5a5">❌  CLI Tools</text>
+
+  <!-- CLI items -->
+  <g font-family="monospace" font-size="12" fill="#fca5a5">
+    <rect x="50" y="148" width="330" height="38" rx="6" fill="#7f1d1d" fill-opacity="0.5"/>
+    <text x="65" y="165" fill="#fca5a5" font-size="11">Agent calls:</text>
+    <text x="65" y="180" fill="#f87171" font-weight="bold">cli-anything-blender scene new --json</text>
+
+    <rect x="50" y="196" width="330" height="38" rx="6" fill="#7f1d1d" fill-opacity="0.5"/>
+    <text x="65" y="213" fill="#fca5a5" font-size="11">Output: string → must parse</text>
+    <text x="65" y="228" fill="#f87171" font-weight="bold">{"name": "untitled", "engine": ...}</text>
+  </g>
+
+  <!-- CLI Pain Points -->
+  <g font-family="'Segoe UI', system-ui, sans-serif" font-size="13" fill="#fca5a5">
+    <text x="65" y="260">✗  Parameters are raw strings — no types</text>
+    <text x="65" y="282">✗  Must read --help to discover commands</text>
+    <text x="65" y="304">✗  No schema — agents guess parameter names</text>
+    <text x="65" y="326">✗  Subprocess overhead on every call</text>
+    <text x="65" y="348">✗  No streaming — wait for process to exit</text>
+    <text x="65" y="370">✗  Reading state = running a command</text>
+    <text x="65" y="392">✗  Local only — no remote execution</text>
+  </g>
+
+  <!-- VS badge -->
+  <circle cx="450" cy="253" r="36" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <text x="450" y="248" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="900" fill="white">VS</text>
+  <line x1="450" y1="95" x2="450" y2="220" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="450" y1="286" x2="450" y2="410" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Right card: MCP-Anything -->
+  <rect x="500" y="95" width="370" height="315" rx="12" fill="url(#greengrad)" stroke="#22c55e" stroke-width="1" stroke-opacity="0.4" filter="url(#shadow)"/>
+
+  <text x="685" y="132" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="700" fill="#86efac">✅  MCP-Anything</text>
+
+  <!-- MCP items -->
+  <g font-family="monospace" font-size="12">
+    <rect x="520" y="148" width="330" height="38" rx="6" fill="#14532d" fill-opacity="0.5"/>
+    <text x="535" y="165" fill="#86efac" font-size="11">Agent calls (typed):</text>
+    <text x="535" y="180" fill="#4ade80" font-weight="bold">scene_create(name="MyScene")</text>
+
+    <rect x="520" y="196" width="330" height="38" rx="6" fill="#14532d" fill-opacity="0.5"/>
+    <text x="535" y="213" fill="#86efac" font-size="11">Output: structured JSON dict</text>
+    <text x="535" y="228" fill="#4ade80" font-weight="bold">{"name": "MyScene", "objects": []}</text>
+  </g>
+
+  <!-- MCP wins -->
+  <g font-family="'Segoe UI', system-ui, sans-serif" font-size="13" fill="#86efac">
+    <text x="535" y="260">✓  Full JSON Schema — agents know types</text>
+    <text x="535" y="282">✓  list_tools() returns all schemas instantly</text>
+    <text x="535" y="304">✓  Pydantic validation before execution</text>
+    <text x="535" y="326">✓  Direct function call — zero subprocess</text>
+    <text x="535" y="348">✓  Streaming progress via Context</text>
+    <text x="535" y="370">✓  Resources: read state, zero side effects</text>
+    <text x="535" y="392">✓  SSE transport — run on remote servers</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="450" y="430" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="#475569">MCP is the native protocol AI agents were designed to use</text>
+</svg>

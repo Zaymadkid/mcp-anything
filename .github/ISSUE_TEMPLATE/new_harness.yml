@@ -1,0 +1,61 @@
+name: New Harness Request
+description: Request a new MCP server harness for a software tool
+title: "[Harness] "
+labels: ["new-harness", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to add a new software tool to MCP-Anything? Fill this out and we'll get it built!
+  
+  - type: input
+    id: software
+    attributes:
+      label: Software Name
+      placeholder: "e.g. Kdenlive, Audacity, FreeCAD"
+    validations:
+      required: true
+  
+  - type: input
+    id: homepage
+    attributes:
+      label: Software Homepage
+      placeholder: "https://..."
+  
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What would agents do with it?
+      description: Describe the main operations you want agents to perform
+      placeholder: |
+        - Cut/trim video clips
+        - Add audio tracks
+        - Export to MP4
+    validations:
+      required: true
+  
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - 3d
+        - audio
+        - video
+        - image
+        - office
+        - web
+        - ai
+        - devops
+        - database
+        - gamedev
+        - other
+  
+  - type: checkboxes
+    id: willing_to_contribute
+    attributes:
+      label: Are you willing to contribute it?
+      options:
+        - label: Yes, I can build this harness following HARNESS.md
+        - label: I can help with testing
+        - label: Just requesting, someone else builds it

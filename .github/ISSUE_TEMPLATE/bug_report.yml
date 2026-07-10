@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug in an MCP-Anything harness
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug!
+  
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Harness
+      description: Which MCP server harness has the bug?
+      options:
+        - blender
+        - gimp
+        - browser
+        - libreoffice
+        - obs
+        - inkscape
+        - clihub (CLI-Anything bridge)
+        - core (mcp_anything base)
+        - hub (mcp-hub CLI)
+    validations:
+      required: true
+  
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened? What did you expect to happen?
+    validations:
+      required: true
+  
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: What tool call triggered the bug?
+      placeholder: |
+        1. Call scene_create(name="test")
+        2. Call object_add(mesh_type="cube")
+        3. See error...
+    validations:
+      required: true
+  
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, OS, FastMCP version
+      placeholder: |
+        Python: 3.11
+        OS: macOS 14
+        fastmcp: 2.0.0
