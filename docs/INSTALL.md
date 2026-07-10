@@ -66,7 +66,6 @@ Restart Claude Desktop after editing.
 ```jsonc
 {
   "plugin": [
-    "superpowers@git+https://github.com/obra/superpowers.git",
     "mcp-anything@git+https://github.com/Zaymadkid/mcp-anything.git"
   ],
   "mcp": {
