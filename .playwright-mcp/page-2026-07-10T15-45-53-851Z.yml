@@ -1,0 +1,42 @@
+- generic [ref=f8e2]:
+  - generic [ref=f8e3]:
+    - link "Skip to content" [ref=f8e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f8e6]
+  - main [ref=f8e9]:
+    - generic [ref=f8e10]:
+      - generic [ref=f8e14]:
+        - img [ref=f8e17]
+        - heading "Sign in to GitHub" [level=1] [ref=f8e20]
+      - generic [ref=f8e22]:
+        - generic [ref=f8e23]:
+          - generic [ref=f8e24]: Username or email address
+          - textbox "Username or email address" [active] [ref=f8e25]
+        - generic [ref=f8e26]:
+          - generic [ref=f8e27]: Password
+          - textbox "Password" [ref=f8e28]
+          - link "Forgot password?" [ref=f8e29] [cursor=pointer]:
+            - /url: /password_reset
+        - button "Sign in" [ref=f8e31] [cursor=pointer]
+      - paragraph [ref=f8e34]:
+        - text: New to GitHub?
+        - link "Create an account" [ref=f8e35] [cursor=pointer]:
+          - /url: /signup?return_to=https%3A%2F%2Fgithub.com%2Flogin%2Fdevice&source=login
+  - contentinfo [ref=f8e36]:
+    - list [ref=f8e37]:
+      - listitem [ref=f8e38]:
+        - link "Terms" [ref=f8e39] [cursor=pointer]:
+          - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+      - listitem [ref=f8e40]:
+        - link "Privacy" [ref=f8e41] [cursor=pointer]:
+          - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+      - listitem [ref=f8e42]:
+        - link "Docs" [ref=f8e43] [cursor=pointer]:
+          - /url: https://docs.github.com
+      - listitem [ref=f8e44]:
+        - link "Contact GitHub Support" [ref=f8e45] [cursor=pointer]:
+          - /url: https://support.github.com
+      - listitem [ref=f8e46]:
+        - button "Manage cookies" [ref=f8e48] [cursor=pointer]
+      - listitem [ref=f8e49]:
+        - button "Do not share my personal information" [ref=f8e51] [cursor=pointer]

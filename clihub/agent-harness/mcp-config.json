@@ -1,0 +1,21 @@
+{
+  "_comment": "Add this to your MCP client config to use the CLI-Hub MCP server.",
+  "claude_desktop": {
+    "config_path": "~/Library/Application Support/Claude/claude_desktop_config.json",
+    "add_to_mcpServers": {
+      "clihub": {
+        "command": "python",
+        "args": ["-m", "mcp_anything.clihub"]
+      }
+    }
+  },
+  "opencode": {
+    "config_path": "~/.config/opencode/config.json",
+    "add_to_mcp": {
+      "clihub": {
+        "type": "local",
+        "command": ["python", "-m", "mcp_anything.clihub"]
+      }
+    }
+  }
+}

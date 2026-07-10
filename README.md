@@ -9,8 +9,9 @@
 
 <p align="center">
   <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_Start-2_min-blue?style=for-the-badge" alt="Quick Start"></a>
-  <a href="#-available-servers"><img src="https://img.shields.io/badge/Servers-6_Available-ff69b4?style=for-the-badge" alt="Servers"></a>
-  <a href="#-test-results"><img src="https://img.shields.io/badge/Tests-822_Passing-brightgreen?style=for-the-badge" alt="Tests"></a>
+  <a href="#-available-servers"><img src="https://img.shields.io/badge/Servers-7_Available-ff69b4?style=for-the-badge" alt="Servers"></a>
+  <a href="#-test-results"><img src="https://img.shields.io/badge/Tests-929_Passing-brightgreen?style=for-the-badge" alt="Tests"></a>
+  <a href="#-cli-anything-bridge"><img src="https://img.shields.io/badge/CLI--Anything-50%2B_CLIs_via_MCP-orange?style=for-the-badge" alt="CLI-Anything Bridge"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-yellow?style=for-the-badge" alt="License"></a>
 </p>
 
@@ -126,7 +127,8 @@ mcp-hub config blender claude    # Print the MCP client config snippet
 | **libreoffice** | LibreOffice | 41 | 3 | 3 | ✅ 150 |
 | **obs** | OBS Studio | 32 | 4 | 2 | ✅ 106 |
 | **inkscape** | Inkscape/SVG | 30 | 3 | 2 | ✅ 123 |
-| **Total** | **6 apps** | **208 tools** | **21 resources** | **14 prompts** | **✅ 822** |
+| **clihub** | [clianything.cc](https://clianything.cc) | 20 | 3 | 4 | ✅ 107 |
+| **Total** | **7 servers + 50 bridged CLIs** | **228 tools** | **24 resources** | **18 prompts** | **✅ 929** |
 
 ---
 
@@ -285,6 +287,49 @@ export_info(output_path="/tmp/logo.png", fmt="PNG")
 
 ---
 
+## CLI-Anything Bridge
+
+MCP-Anything includes a bridge to [CLI-Anything](https://clianything.cc) — giving you access to their entire ecosystem of 50+ CLI harnesses, all usable through MCP tools. No subprocess knowledge needed.
+
+```bash
+pip install mcp-anything-clihub
+```
+
+Add to MCP config and you get:
+
+```python
+# Browse 50+ CLI-Anything harnesses
+cli_list()                          # all available CLIs
+cli_search(query="audio")           # search by keyword
+cli_by_category(category="3d")      # filter by category
+cli_registry_stats()                # total count, breakdown
+
+# Install any CLI-Anything harness
+cli_install(name="audacity")        # pip installs it
+cli_install(name="blender")
+cli_install(name="ollama")
+
+# Run any CLI-Anything command via MCP — get structured JSON back
+cli_run("audacity", "project new --name MyPodcast")
+cli_run("blender", "scene new --name Scene --engine EEVEE")
+cli_run("ollama", "model list")
+cli_run("gimp", "project new --width 1920 --height 1080 -o poster.json")
+
+# Get help on any installed CLI
+cli_help("audacity")
+cli_command_help("blender", "render")
+
+# Persistent sessions for multi-step workflows
+sid = session_create("blender")["session_id"]
+session_send(sid, "scene new --name ProductShot")
+session_send(sid, "object add cube --name Product")
+session_send(sid, "render execute /tmp/output.png")
+```
+
+**What this gives you:** Every CLI-Anything harness — Blender, GIMP, Audacity, Kdenlive, Krita, FreeCAD, LibreOffice, Zotero, Ollama, ComfyUI, n8n, and 40+ more — instantly accessible through typed MCP tools. Browse the full catalog at [clianything.cc](https://clianything.cc).
+
+---
+
 ## Generate New MCP Servers
 
 When a server doesn't exist yet, generate one using our 7-phase methodology.
@@ -343,8 +388,9 @@ browser      127 passed
 libreoffice  150 passed
 obs          106 passed
 inkscape     123 passed
+clihub       107 passed
 ─────────────────────────
-TOTAL        822 passed   ✅ 0 failed
+TOTAL        929 passed   ✅ 0 failed
 ```
 
 Run all tests:
