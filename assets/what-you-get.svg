@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+  <defs>
+    <linearGradient id="wbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#0f0a2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="340" fill="url(#wbg)" rx="12"/>
+
+  <text x="450" y="36" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="18" font-weight="700" fill="white">What Every Generated Server Includes</text>
+
+  <!-- Card 1: Typed Tools -->
+  <rect x="20" y="56" width="200" height="260" rx="10" fill="#1a0a2e" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="120" y="82" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#c4b5fd">Typed Tools</text>
+  <text x="120" y="98" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#6d28d9">agents know what to pass</text>
+  <rect x="30" y="108" width="180" height="150" rx="6" fill="#0d0520"/>
+  <text x="38" y="126" font-family="monospace" font-size="9" fill="#7c3aed">@mcp.tool()</text>
+  <text x="38" y="142" font-family="monospace" font-size="9" fill="#c4b5fd">def track_add(</text>
+  <text x="46" y="158" font-family="monospace" font-size="9" fill="#a78bfa">  name: Annotated[str,</text>
+  <text x="54" y="172" font-family="monospace" font-size="9" fill="#a78bfa">    Field(description=</text>
+  <text x="62" y="186" font-family="monospace" font-size="9" fill="#a78bfa">    "Track name")]</text>
+  <text x="46" y="202" font-family="monospace" font-size="9" fill="#a78bfa">  track_type: str = "audio"</text>
+  <text x="38" y="218" font-family="monospace" font-size="9" fill="#c4b5fd">) -> dict: ...</text>
+  <text x="120" y="286" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#4c1d95">Full JSON Schema</text>
+  <text x="120" y="300" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#4c1d95">auto-discovered by agents</text>
+
+  <!-- Card 2: Resources -->
+  <rect x="232" y="56" width="200" height="260" rx="10" fill="#001220" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="332" y="82" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">Resources</text>
+  <text x="332" y="98" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#0e7490">read state, zero side effects</text>
+  <rect x="242" y="108" width="180" height="150" rx="6" fill="#001020"/>
+  <text x="250" y="126" font-family="monospace" font-size="9" fill="#0891b2">@mcp.resource(</text>
+  <text x="258" y="142" font-family="monospace" font-size="9" fill="#0891b2">  "audacity://tracks/list"</text>
+  <text x="250" y="158" font-family="monospace" font-size="9" fill="#0891b2">)</text>
+  <text x="250" y="174" font-family="monospace" font-size="9" fill="#bae6fd">def tracks() -> str:</text>
+  <text x="258" y="190" font-family="monospace" font-size="9" fill="#7dd3fc">  """All tracks —</text>
+  <text x="258" y="206" font-family="monospace" font-size="9" fill="#7dd3fc">  no mutations,</text>
+  <text x="258" y="220" font-family="monospace" font-size="9" fill="#7dd3fc">  always fresh."""</text>
+  <text x="332" y="286" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#0e7490">Agent reads without</text>
+  <text x="332" y="300" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#0e7490">triggering undo stack</text>
+
+  <!-- Card 3: Undo/Redo -->
+  <rect x="444" y="56" width="200" height="260" rx="10" fill="#001a0a" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="544" y="82" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#86efac">50-Level Undo</text>
+  <text x="544" y="98" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#16a34a">deep-copy snapshots</text>
+  <rect x="454" y="108" width="180" height="150" rx="6" fill="#001008"/>
+
+  <!-- Stack visualization -->
+  <g font-family="monospace" font-size="9">
+    <rect x="462" y="116" width="164" height="16" rx="3" fill="#14532d" fill-opacity="0.6"/>
+    <text x="544" y="128" text-anchor="middle" fill="#4ade80">snapshot: "Add track"</text>
+
+    <rect x="462" y="135" width="164" height="16" rx="3" fill="#14532d" fill-opacity="0.5"/>
+    <text x="544" y="147" text-anchor="middle" fill="#4ade80">snapshot: "Apply effect"</text>
+
+    <rect x="462" y="154" width="164" height="16" rx="3" fill="#14532d" fill-opacity="0.4"/>
+    <text x="544" y="166" text-anchor="middle" fill="#4ade80">snapshot: "Export"</text>
+
+    <rect x="462" y="173" width="164" height="16" rx="3" fill="#14532d" fill-opacity="0.3"/>
+    <text x="544" y="185" text-anchor="middle" fill="#4ade80">... up to 50 levels</text>
+  </g>
+
+  <rect x="454" y="214" width="180" height="22" rx="5" fill="#14532d" fill-opacity="0.4" stroke="#22c55e" stroke-width="1"/>
+  <text x="544" y="229" text-anchor="middle" font-family="monospace" font-size="9" fill="#86efac">session_undo() → reverts</text>
+  <rect x="454" y="240" width="180" height="22" rx="5" fill="#14532d" fill-opacity="0.4" stroke="#22c55e" stroke-width="1"/>
+  <text x="544" y="255" text-anchor="middle" font-family="monospace" font-size="9" fill="#86efac">session_redo() → re-applies</text>
+
+  <text x="544" y="286" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#16a34a">Agent can undo any</text>
+  <text x="544" y="300" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#16a34a">mistake instantly</text>
+
+  <!-- Card 4: Tests -->
+  <rect x="656" y="56" width="224" height="260" rx="10" fill="#1a1400" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="768" y="82" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#fcd34d">100+ Passing Tests</text>
+  <text x="768" y="98" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#d97706">no software install needed</text>
+  <rect x="666" y="108" width="204" height="150" rx="6" fill="#0d0a00"/>
+
+  <g font-family="monospace" font-size="9" fill="#fde68a">
+    <text x="674" y="126">def test_track_add():</text>
+    <text x="682" y="142">  p = project_create("P")</text>
+    <text x="682" y="158">  t = track_add(p, "audio")</text>
+    <text x="682" y="174">  assert t["type"] == "audio"</text>
+    <text x="682" y="190">  assert len(p["tracks"]) == 1</text>
+    <text x="674" y="210">def test_invalid_type_raises():</text>
+    <text x="682" y="226">  with pytest.raises(ValueError):</text>
+    <text x="690" y="242">    track_add(p, "invalid")</text>
+  </g>
+
+  <rect x="666" y="264" width="204" height="26" rx="5" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1"/>
+  <text x="768" y="281" text-anchor="middle" font-family="monospace" font-size="10" fill="#fcd34d">pytest → 147 passed  0 failed</text>
+
+  <text x="768" y="308" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#d97706">Pure dict ops — tests run</text>
+  <text x="768" y="322" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#d97706">without actual software</text>
+</svg>

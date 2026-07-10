@@ -16,6 +16,8 @@
 
 </div>
 
+<img src="assets/how-it-works.svg" alt="How MCP-Anything Works" width="100%"/>
+
 ---
 
 ## What It Is
@@ -27,6 +29,10 @@ MCP-Anything is a **generator**. You tell your AI agent:
 It reads the `mcp-anything` skill, follows a proven 7-phase methodology, and produces a complete, pip-installable `mcp-anything-audacity` package — with typed FastMCP tools, resources, prompts, 100+ passing tests, and ready-to-paste configs for every IDE.
 
 The [pre-built servers](#-optional-pre-built-servers) (Blender, GIMP, Godot, Unity, etc.) are just examples of what it generates. Install them separately if you want them.
+
+---
+
+<img src="assets/demo-terminal.svg" alt="Generator in action — AI asks questions then builds" width="100%"/>
 
 ---
 
@@ -64,6 +70,12 @@ pip install -e .
 # Add to your IDE (Claude Desktop, Cursor, etc.)
 # python -m mcp_anything.audacity
 ```
+
+---
+
+## What Every Generated Server Includes
+
+<img src="assets/what-you-get.svg" alt="What every generated server includes" width="100%"/>
 
 ---
 

@@ -13,6 +13,49 @@ Generate a complete, pip-installable MCP server for any software in 7 phases.
 The output is a `mcp-anything-<software>` package with typed FastMCP tools, undo/redo state,
 100+ passing tests, and ready-to-paste MCP client configs.
 
+---
+
+## Phase 0 — Discovery (ALWAYS do this first)
+
+**Before writing a single line of code, ask the user these questions.**
+Ask them all at once in one message so they can answer together.
+Do NOT skip this phase — the answers shape everything that gets built.
+
+```
+Before I build your MCP server, I have a few quick questions:
+
+1. **What software is this for?**
+   (Name, version if relevant, GitHub URL if open source)
+
+2. **What do you want agents to be able to DO with it?**
+   (e.g. "create projects, add tracks, apply filters, export audio"
+    or "search the database, insert records, run queries"
+    or "open scenes, add objects, render images")
+   Be as specific or as vague as you like — I'll fill in the gaps.
+
+3. **Are there specific tool names you want?**
+   (e.g. "I want a `project_create` and a `track_add` tool"
+    or just "you decide based on the software")
+
+4. **Any specific workflows an agent should be able to run?**
+   (e.g. "a full podcast production from recording to export"
+    or "a game level build from empty scene to playable level")
+
+5. **How does the software run?**
+   (CLI with flags? REST API? Python library? Desktop GUI only?)
+
+6. **Anything you definitely DON'T want in the server?**
+   (features to skip, operations that are too risky to expose, etc.)
+```
+
+Wait for the user's answers. Then use them to shape the architecture.
+
+**If the user already gave enough detail** (e.g. "make an MCP server for Audacity with tools for managing tracks, applying effects, and exporting"), skip to Phase 1 — don't ask questions they already answered.
+
+**If the user is vague** (e.g. "make an MCP server for Audacity"), ask all questions above.
+
+---
+
 ## What You're Building
 
 Every generated server has this structure:
@@ -40,7 +83,7 @@ Every generated server has this structure:
 
 ## Phase 1 — Software Analysis
 
-Study the software. Write `<SOFTWARE>.md` covering:
+Using the user's answers from Phase 0, study the software. Write `<SOFTWARE>.md` covering:
 
 - **What is the data model?** What does "a project" look like as a Python dict?
 - **What are the key domains?** (e.g. scenes, objects, tracks, layers, nodes)
@@ -53,12 +96,31 @@ Study the software. Write `<SOFTWARE>.md` covering:
 
 ## Phase 2 — Architecture Design
 
-Design the MCP surface:
+Using the user's answers, design the MCP surface. Before writing code, **show the user a short summary** of what you're planning to build and confirm:
+
+```
+Here's what I'm planning to build:
+
+**Package:** mcp-anything-<software>
+**Tools (~N):**
+  - domain_create — [what it does]
+  - domain_add — [what it does]
+  - domain_remove — [what it does]
+  - ... (list all planned tools)
+
+**Workflows:** [list the prompt workflows]
+**Resources:** [list read-only state endpoints]
+
+Does this look right, or do you want to adjust anything before I start?
+```
+
+Wait for confirmation. If they say go ahead, build it. If they want changes, update the plan first.
 
 **Tools** (one per operation):
 - Naming: `{domain}_{verb}` — `scene_create`, `track_add`, `node_remove`
 - Every tool returns a `dict` (JSON-serializable)
 - Group by domain: scene tools, layer tools, filter tools, etc.
+- **Include the specific tools the user asked for in Phase 0**
 
 **Resources** (read-only state, no side effects):
 - URIs: `<software>://{domain}/current` or `<software>://{domain}/list`

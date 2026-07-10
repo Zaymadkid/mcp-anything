@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+  <defs>
+    <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#0f0a2a"/>
+    </linearGradient>
+    <linearGradient id="step1g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4c1d95"/>
+      <stop offset="100%" style="stop-color:#2e1065"/>
+    </linearGradient>
+    <linearGradient id="step2g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f"/>
+      <stop offset="100%" style="stop-color:#0c2340"/>
+    </linearGradient>
+    <linearGradient id="step3g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#14532d"/>
+      <stop offset="100%" style="stop-color:#052e16"/>
+    </linearGradient>
+    <marker id="marr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" fill="url(#hbg)" rx="16"/>
+
+  <text x="480" y="38" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="700" fill="white">How MCP-Anything Works</text>
+
+  <!-- Step 1: User prompt -->
+  <rect x="30" y="65" width="190" height="280" rx="12" fill="url(#step1g)" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="125" y="92" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#c4b5fd">① You say it</text>
+  <rect x="46" y="105" width="158" height="60" rx="8" fill="#2e1065"/>
+  <text x="125" y="123" text-anchor="middle" font-family="monospace" font-size="11" fill="#a78bfa">"Make me an MCP</text>
+  <text x="125" y="139" text-anchor="middle" font-family="monospace" font-size="11" fill="#a78bfa">server for Audacity"</text>
+  <text x="125" y="158" text-anchor="middle" font-family="monospace" font-size="10" fill="#6d28d9">in any IDE/agent</text>
+
+  <!-- Questions box -->
+  <rect x="46" y="178" width="158" height="120" rx="8" fill="#1a0a35"/>
+  <text x="125" y="196" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#a78bfa">AI asks you:</text>
+  <text x="54" y="214" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#7c3aed">→ What tools do you want?</text>
+  <text x="54" y="230" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#7c3aed">→ What operations matter?</text>
+  <text x="54" y="246" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#7c3aed">→ Any specific workflows?</text>
+  <text x="54" y="262" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#7c3aed">→ How does it run?</text>
+  <text x="54" y="278" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#7c3aed">→ Anything to skip?</text>
+
+  <text x="125" y="320" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#4c1d95">You answer, AI confirms</text>
+  <text x="125" y="334" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#4c1d95">plan before building</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="221" y1="205" x2="262" y2="205" stroke="#a78bfa" stroke-width="2" marker-end="url(#marr)"/>
+
+  <!-- Step 2: Skill + 7 phases -->
+  <rect x="263" y="65" width="200" height="280" rx="12" fill="url(#step2g)" stroke="#0891b2" stroke-width="1.5"/>
+  <text x="363" y="92" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#7dd3fc">② AI builds it</text>
+  <text x="363" y="110" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#0e7490">reads mcp-anything skill</text>
+
+  <g font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#bae6fd">
+    <rect x="279" y="120" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="136">Phase 1 — Analyze software</text>
+
+    <rect x="279" y="149" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="165">Phase 2 — Design tools</text>
+
+    <rect x="279" y="178" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="194">Phase 3 — Write FastMCP server</text>
+
+    <rect x="279" y="207" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="223">Phase 4 — Plan tests</text>
+
+    <rect x="279" y="236" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="252">Phase 5 — Write 100+ tests</text>
+
+    <rect x="279" y="265" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="281">Phase 6 — SKILL.md</text>
+
+    <rect x="279" y="294" width="168" height="24" rx="5" fill="#0c4a6e" fill-opacity="0.6"/>
+    <text x="297" y="310">Phase 7 — pip package</text>
+  </g>
+
+  <!-- Arrow 2→3 -->
+  <line x1="464" y1="205" x2="505" y2="205" stroke="#a78bfa" stroke-width="2" marker-end="url(#marr)"/>
+
+  <!-- Step 3: Output -->
+  <rect x="506" y="65" width="200" height="280" rx="12" fill="url(#step3g)" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="606" y="92" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#86efac">③ You get</text>
+
+  <g font-family="monospace" font-size="10" fill="#4ade80">
+    <text x="522" y="115">mcp-anything-audacity/</text>
+    <text x="530" y="131">├─ server.py  (FastMCP)</text>
+    <text x="530" y="147">│   ├─ @mcp.tool()</text>
+    <text x="530" y="163">│   ├─ @mcp.resource()</text>
+    <text x="530" y="179">│   └─ @mcp.prompt()</text>
+    <text x="530" y="195">├─ state.py  (undo/redo)</text>
+    <text x="530" y="211">├─ core/  (pure Python)</text>
+    <text x="530" y="227">├─ tests/  (100+ pass)</text>
+    <text x="530" y="243">├─ setup.py</text>
+    <text x="530" y="259">└─ mcp-config.json</text>
+  </g>
+
+  <rect x="522" y="272" width="168" height="30" rx="6" fill="#14532d" fill-opacity="0.8" stroke="#22c55e" stroke-width="1"/>
+  <text x="606" y="291" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#86efac" font-weight="600">pip install -e .</text>
+  <text x="606" y="325" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#16a34a">typed tools · undo/redo · tests</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="707" y1="205" x2="748" y2="205" stroke="#a78bfa" stroke-width="2" marker-end="url(#marr)"/>
+
+  <!-- Step 4: Use it -->
+  <rect x="749" y="65" width="185" height="280" rx="12" fill="#1a1400" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="841" y="92" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#fcd34d">④ Use it</text>
+  <text x="841" y="110" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" fill="#d97706">in any MCP client</text>
+
+  <g font-family="monospace" font-size="10" fill="#fde68a">
+    <text x="763" y="133">project_create(</text>
+    <text x="771" y="149">  name="Podcast"</text>
+    <text x="763" y="165">)</text>
+
+    <text x="763" y="185">track_add(</text>
+    <text x="771" y="201">  track_type="audio"</text>
+    <text x="763" y="217">)</text>
+
+    <text x="763" y="237">effect_apply(</text>
+    <text x="771" y="253">  effect="normalize"</text>
+    <text x="763" y="269">)</text>
+
+    <text x="763" y="289">export_mp3(</text>
+    <text x="771" y="305">  path="/tmp/pod.mp3"</text>
+    <text x="763" y="321">)</text>
+  </g>
+
+  <!-- IDE badges at bottom -->
+  <g font-family="'Segoe UI', system-ui, sans-serif" font-size="10">
+    <rect x="30" y="370" width="88" height="22" rx="11" fill="#7c3aed" fill-opacity="0.3" stroke="#7c3aed" stroke-width="1"/>
+    <text x="74" y="385" text-anchor="middle" fill="#c4b5fd">Claude Desktop</text>
+
+    <rect x="126" y="370" width="68" height="22" rx="11" fill="#0891b2" fill-opacity="0.3" stroke="#0891b2" stroke-width="1"/>
+    <text x="160" y="385" text-anchor="middle" fill="#67e8f9">OpenCode</text>
+
+    <rect x="202" y="370" width="54" height="22" rx="11" fill="#16a34a" fill-opacity="0.3" stroke="#16a34a" stroke-width="1"/>
+    <text x="229" y="385" text-anchor="middle" fill="#86efac">Cursor</text>
+
+    <rect x="264" y="370" width="68" height="22" rx="11" fill="#d97706" fill-opacity="0.3" stroke="#d97706" stroke-width="1"/>
+    <text x="298" y="385" text-anchor="middle" fill="#fcd34d">Windsurf</text>
+
+    <rect x="340" y="370" width="80" height="22" rx="11" fill="#dc2626" fill-opacity="0.3" stroke="#dc2626" stroke-width="1"/>
+    <text x="380" y="385" text-anchor="middle" fill="#fca5a5">VS Code+Cline</text>
+
+    <rect x="428" y="370" width="80" height="22" rx="11" fill="#7c3aed" fill-opacity="0.3" stroke="#7c3aed" stroke-width="1"/>
+    <text x="468" y="385" text-anchor="middle" fill="#c4b5fd">JetBrains</text>
+
+    <rect x="516" y="370" width="44" height="22" rx="11" fill="#0891b2" fill-opacity="0.3" stroke="#0891b2" stroke-width="1"/>
+    <text x="538" y="385" text-anchor="middle" fill="#67e8f9">Zed</text>
+
+    <rect x="568" y="370" width="60" height="22" rx="11" fill="#16a34a" fill-opacity="0.3" stroke="#16a34a" stroke-width="1"/>
+    <text x="598" y="385" text-anchor="middle" fill="#86efac">Neovim</text>
+
+    <rect x="636" y="370" width="52" height="22" rx="11" fill="#d97706" fill-opacity="0.3" stroke="#d97706" stroke-width="1"/>
+    <text x="662" y="385" text-anchor="middle" fill="#fcd34d">Emacs</text>
+
+    <rect x="696" y="370" width="70" height="22" rx="11" fill="#dc2626" fill-opacity="0.3" stroke="#dc2626" stroke-width="1"/>
+    <text x="731" y="385" text-anchor="middle" fill="#fca5a5">Amazon Q</text>
+
+    <rect x="774" y="370" width="60" height="22" rx="11" fill="#7c3aed" fill-opacity="0.3" stroke="#7c3aed" stroke-width="1"/>
+    <text x="804" y="385" text-anchor="middle" fill="#c4b5fd">ChatGPT</text>
+
+    <rect x="842" y="370" width="76" height="22" rx="11" fill="#0891b2" fill-opacity="0.3" stroke="#0891b2" stroke-width="1"/>
+    <text x="880" y="385" text-anchor="middle" fill="#67e8f9">21 more...</text>
+  </g>
+</svg>
