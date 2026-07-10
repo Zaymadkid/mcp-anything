@@ -1,0 +1,83 @@
+{
+  "name": "mcp-anything",
+  "displayName": "MCP-Anything",
+  "description": "MCP server harnesses for Blender, GIMP, Unity, Godot, LibreOffice, OBS, Browser and more — install and configure in one click.",
+  "version": "1.0.0",
+  "publisher": "mcp-anything",
+  "icon": "icon.png",
+  "repository": { "type": "git", "url": "https://github.com/Zaymadkid/mcp-anything" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["mcp", "ai", "agents", "blender", "gimp", "godot", "unity", "model-context-protocol"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mcp-anything.install",
+        "title": "MCP-Anything: Install Server",
+        "category": "MCP-Anything"
+      },
+      {
+        "command": "mcp-anything.configure",
+        "title": "MCP-Anything: Configure for this IDE",
+        "category": "MCP-Anything"
+      },
+      {
+        "command": "mcp-anything.listServers",
+        "title": "MCP-Anything: List Available Servers",
+        "category": "MCP-Anything"
+      },
+      {
+        "command": "mcp-anything.generate",
+        "title": "MCP-Anything: Generate New Server for Software",
+        "category": "MCP-Anything"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "mcp-anything.install" },
+        { "command": "mcp-anything.configure" },
+        { "command": "mcp-anything.listServers" },
+        { "command": "mcp-anything.generate" }
+      ]
+    },
+    "configuration": {
+      "title": "MCP-Anything",
+      "properties": {
+        "mcpAnything.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python executable to use for MCP servers"
+        },
+        "mcpAnything.installedServers": {
+          "type": "array",
+          "default": [],
+          "description": "List of installed MCP-Anything servers"
+        },
+        "mcpAnything.autoConfigureContinue": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically configure Continue.dev when a server is installed"
+        },
+        "mcpAnything.autoConfigureCline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically configure Cline when a server is installed"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.0.0"
+  }
+}
